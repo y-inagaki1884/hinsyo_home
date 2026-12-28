@@ -26,7 +26,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-top: 10px;
       padding: 8px 12px;
       background: #ffffff;
       border: 1px solid #d1d5db;
@@ -187,6 +187,13 @@
       color: #374151;
     }
 
+    .map-link {
+      color: #1d4ed8;
+      text-decoration: underline;
+    }
+
+    .route-info .map-link { color: #ffffff; }
+
     /* 画面表示用（印刷には適用しない） */
     /* A4横の固定幅が入りきらない画面：幅を画面に合わせる */
     @media screen and (max-width: 1099px) {
@@ -282,11 +289,6 @@
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <span style="font-size: 12px;">※各マスの文字はクリックして直接編集できます。そのままA4横・1枚に印刷してください。</span>
-    <button onclick="window.print()">印刷する（A4横）</button>
-  </div>
-
   <div class="sheet">
     <div class="page-header">
       <h1 contenteditable="true">12/29(火) お出かけ予定表（3パターン比較）</h1>
@@ -299,7 +301,7 @@
         <div class="card-header">
           <h2 contenteditable="true">A：月岡方面（のろし／満月 分岐）</h2>
           <div class="route-info">
-            目的地：あしゆ湯足美(ゆたび)<br>
+            目的地：<a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f8b2d4129b95555:0x460f43bc328bf7e6?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener" contenteditable="false">あしゆ湯足美(ゆたび)</a><br>
             片道：28.1km / 約32分（＋余裕10分＝42分）<br>
             経路：日本海東北自動車道（有料¥570目安）
           </div>
@@ -315,7 +317,7 @@
           <tbody>
             <tr>
               <td class="col-time">8:00</td>
-              <td colspan="2" class="slot-move"><div class="editable" contenteditable="true">08:00 ムサシ出発 → 移動（42分）<br>08:42 あしゆ湯足美 着・足湯開始</div></td>
+              <td colspan="2" class="slot-move"><div class="editable" contenteditable="true">08:00 ムサシ出発 → 移動（42分）<br>08:42 <a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f8b2d4129b95555:0x460f43bc328bf7e6?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener" contenteditable="false">あしゆ湯足美</a> 着・足湯開始</div></td>
             </tr>
             <tr>
               <td class="col-time">9:00</td>
@@ -324,13 +326,13 @@
             </tr>
             <tr>
               <td class="col-time">10:00</td>
-              <td class="slot-ramen"><div class="editable" contenteditable="true">のろし 新発田店<br>（10:00開店・通し）</div></td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true"><a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x5f8b322ec93df15d:0xb43ca248fac8cb16?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener" contenteditable="false">のろし 新発田店</a><br>（10:00開店・通し）</div></td>
               <td class="slot-wait"><div class="editable" contenteditable="true">待機（11:00開店まで）<br>周辺散策・買い物など</div></td>
             </tr>
             <tr>
               <td class="col-time">11:00</td>
               <td><div class="editable" contenteditable="true">（食後の移動・休憩など）</div></td>
-              <td class="slot-ramen"><div class="editable" contenteditable="true">中華そば満月 月岡店<br>（11:00〜15:00）</div></td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true"><a class="map-link" href="https://www.google.com/maps/place//data=!4m2!3m1!1s0x5ff4cdfde754e715:0x5551ae9388ab194?entry=gemini&utm_source=gemini&utm_campaign=gem-default" target="_blank" rel="noopener" contenteditable="false">中華そば満月 月岡店</a><br>（11:00〜15:00）</div></td>
             </tr>
             <tr>
               <th class="col-time">午後</th>
@@ -340,12 +342,12 @@
             <tr>
               <td class="col-time">12:00</td>
               <td><div class="editable" contenteditable="true"></div></td>
-              <td class="slot-pm"><div class="editable" contenteditable="true">（12:00 合流・新発田方面へ移動）<br>【候補】おたちゅう 新発田店</div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">（12:00 合流・新発田方面へ移動）<br>【候補】<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9F%E3%81%A1%E3%82%85%E3%81%86%20%E6%96%B0%E7%99%BA%E7%94%B0%E5%BA%97" target="_blank" rel="noopener" contenteditable="false">おたちゅう 新発田店</a></div></td>
             </tr>
             <tr>
               <td class="col-time">13:00</td>
               <td><div class="editable" contenteditable="true"></div></td>
-              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】MEGAドン・キホーテ 新発田店</div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E6%96%B0%E7%99%BA%E7%94%B0%E5%BA%97" target="_blank" rel="noopener" contenteditable="false">MEGAドン・キホーテ 新発田店</a></div></td>
             </tr>
             <tr>
               <td class="col-time">14:00</td>
@@ -355,7 +357,7 @@
             <tr>
               <td class="col-time">15:00</td>
               <td><div class="editable" contenteditable="true"></div></td>
-              <td><div class="editable" contenteditable="true">予備・道の駅 豊栄など立ち寄り</div></td>
+              <td><div class="editable" contenteditable="true">予備・<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%20%E8%B1%8A%E6%A0%84" target="_blank" rel="noopener" contenteditable="false">道の駅 豊栄</a>など立ち寄り</div></td>
             </tr>
             <tr>
               <td class="col-time">16:00</td>
@@ -378,7 +380,7 @@
         <div class="card-header">
           <h2 contenteditable="true">B：岩室方面（三宝亭／満月 分岐）</h2>
           <div class="route-info">
-            目的地：酒呑童子の湯<br>
+            目的地：<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%85%92%E5%91%91%E7%AB%A5%E5%AD%90%E3%81%AE%E6%B9%AF%20%E6%96%B0%E6%BD%9F%E7%9C%8C%E7%87%95%E5%B8%82" target="_blank" rel="noopener" contenteditable="false">酒呑童子の湯</a><br>
             片道：43.0km / 約47分（＋余裕10分＝57分）<br>
             経路：北陸自動車道経由
           </div>
@@ -394,7 +396,7 @@
           <tbody>
             <tr>
               <td class="col-time">8:00</td>
-              <td colspan="2" class="slot-move"><div class="editable" contenteditable="true">08:00 ムサシ出発 → 移動（57分）<br>08:57 酒呑童子の湯 着</div></td>
+              <td colspan="2" class="slot-move"><div class="editable" contenteditable="true">08:00 ムサシ出発 → 移動（57分）<br>08:57 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%85%92%E5%91%91%E7%AB%A5%E5%AD%90%E3%81%AE%E6%B9%AF%20%E6%96%B0%E6%BD%9F%E7%9C%8C%E7%87%95%E5%B8%82" target="_blank" rel="noopener" contenteditable="false">酒呑童子の湯</a> 着</div></td>
             </tr>
             <tr>
               <td class="col-time">9:00</td>
@@ -407,8 +409,8 @@
             </tr>
             <tr>
               <td class="col-time">11:00</td>
-              <td class="slot-ramen"><div class="editable" contenteditable="true">さんぽう亭 燕店<br>（11:00〜15:00）</div></td>
-              <td class="slot-ramen"><div class="editable" contenteditable="true">中華そば満月 巻店<br>（月・火 10:00〜20:30）</div></td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E5%AE%9D%E4%BA%AD%20%E7%87%95%E5%BA%97" target="_blank" rel="noopener" contenteditable="false">さんぽう亭 燕店</a><br>（11:00〜15:00）</div></td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0%E6%BA%80%E6%9C%88%20%E5%B7%BB%E5%BA%97" target="_blank" rel="noopener" contenteditable="false">中華そば満月 巻店</a><br>（月・火 10:00〜20:30）</div></td>
             </tr>
             <tr>
               <th class="col-time">午後</th>
@@ -418,17 +420,17 @@
             <tr>
               <td class="col-time">12:00</td>
               <td><div class="editable" contenteditable="true"></div></td>
-              <td class="slot-pm"><div class="editable" contenteditable="true">（12:00 合流・燕三条方面へ）<br>【候補】道の駅 燕三条地場産センター／ストックバスターズ</div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">（12:00 合流・燕三条方面へ）<br>【候補】<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%20%E7%87%95%E4%B8%89%E6%9D%A1%E5%9C%B0%E5%A0%B4%E7%94%A3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC" target="_blank" rel="noopener" contenteditable="false">道の駅 燕三条地場産センター</a>／<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%83%88%E3%83%83%E3%82%AF%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA%20%E7%87%95%E4%B8%89%E6%9D%A1" target="_blank" rel="noopener" contenteditable="false">ストックバスターズ</a></div></td>
             </tr>
             <tr>
               <td class="col-time">13:00</td>
               <td><div class="editable" contenteditable="true"></div></td>
-              <td class="slot-pm"><div class="editable" contenteditable="true">【選択候補】見附のニット巡り（ネーブルみつけ・直営店）<br>or 【西区】おたちゅう 新潟黒埼店</div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">【選択候補】見附のニット巡り（<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%8D%E3%83%BC%E3%83%96%E3%83%AB%E3%81%BF%E3%81%A4%E3%81%91" target="_blank" rel="noopener" contenteditable="false">ネーブルみつけ</a>・直営店）<br>or 【西区】<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%9F%E3%81%A1%E3%82%85%E3%81%86%20%E6%96%B0%E6%BD%9F%E9%BB%92%E5%9F%BC%E5%BA%97" target="_blank" rel="noopener" contenteditable="false">おたちゅう 新潟黒埼店</a></div></td>
             </tr>
             <tr>
               <td class="col-time">14:00</td>
               <td><div class="editable" contenteditable="true"></div></td>
-              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】道の駅 新潟ふるさと村（買い物・休憩）</div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%81%93%E3%81%AE%E9%A7%85%20%E6%96%B0%E6%BD%9F%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E6%9D%91" target="_blank" rel="noopener" contenteditable="false">道の駅 新潟ふるさと村</a>（買い物・休憩）</div></td>
             </tr>
             <tr>
               <td class="col-time">15:00</td>
@@ -456,7 +458,7 @@
         <div class="card-header">
           <h2 contenteditable="true">C：村杉方面（満月／三宝亭 分岐）</h2>
           <div class="route-info">
-            目的地：村杉ラジウム温泉 薬師の足湯<br>
+            目的地：<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%91%E6%9D%89%E6%B8%A9%E6%B3%89%20%E8%96%AC%E5%B8%AB%E3%81%AE%E8%B6%B3%E6%B9%AF%20%E9%98%BF%E8%B3%80%E9%87%8E%E5%B8%82" target="_blank" rel="noopener" contenteditable="false">村杉ラジウム温泉 薬師の足湯</a><br>
             片道：34.8km / 約33分（＋余裕10分＝43分）<br>
             経路：磐越自動車道（有料¥870目安）
           </div>
@@ -472,7 +474,7 @@
           <tbody>
             <tr>
               <td class="col-time">8:00</td>
-              <td colspan="2" class="slot-move"><div class="editable" contenteditable="true">08:00 ムサシ出発 → 移動（43分）<br>08:43 薬師の足湯 着</div></td>
+              <td colspan="2" class="slot-move"><div class="editable" contenteditable="true">08:00 ムサシ出発 → 移動（43分）<br>08:43 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%91%E6%9D%89%E6%B8%A9%E6%B3%89%20%E8%96%AC%E5%B8%AB%E3%81%AE%E8%B6%B3%E6%B9%AF%20%E9%98%BF%E8%B3%80%E9%87%8E%E5%B8%82" target="_blank" rel="noopener" contenteditable="false">薬師の足湯</a> 着</div></td>
             </tr>
             <tr>
               <td class="col-time">9:00</td>
@@ -485,8 +487,8 @@
             </tr>
             <tr>
               <td class="col-time">11:00</td>
-              <td class="slot-ramen"><div class="editable" contenteditable="true">中華そば満月 安田店<br>（11:00〜21:00）</div></td>
-              <td class="slot-ramen"><div class="editable" contenteditable="true">三宝亭 水原店<br>（11:00〜15:00）</div></td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%AD%E8%8F%AF%E3%81%9D%E3%81%B0%E6%BA%80%E6%9C%88%20%E5%AE%89%E7%94%B0%E5%BA%97" target="_blank" rel="noopener" contenteditable="false">中華そば満月 安田店</a><br>（11:00〜21:00）</div></td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%89%E5%AE%9D%E4%BA%AD%20%E6%B0%B4%E5%8E%9F%E5%BA%97" target="_blank" rel="noopener" contenteditable="false">三宝亭 水原店</a><br>（11:00〜15:00）</div></td>
             </tr>
             <tr>
               <th class="col-time">午後</th>
@@ -501,12 +503,12 @@
             <tr>
               <td class="col-time">13:00</td>
               <td><div class="editable" contenteditable="true"></div></td>
-              <td class="slot-pm"><div class="editable" contenteditable="true">ヤスダヨーグルト Y&Y GARDEN（1時間）<br>スイーツ・お買い物</div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A4%E3%82%B9%E3%83%80%E3%83%A8%E3%83%BC%E3%82%B0%E3%83%AB%E3%83%88%20Y%26Y%20GARDEN" target="_blank" rel="noopener" contenteditable="false">ヤスダヨーグルト Y&Y GARDEN</a>（1時間）<br>スイーツ・お買い物</div></td>
             </tr>
             <tr>
               <td class="col-time">14:00</td>
               <td><div class="editable" contenteditable="true"></div></td>
-              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】五泉のニット巡り（LOOP＆LOOP・直営店）</div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】五泉のニット巡り（<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=LOOP%26LOOP%20%E4%BA%94%E6%B3%89%E5%B8%82%20%E3%83%8B%E3%83%83%E3%83%88" target="_blank" rel="noopener" contenteditable="false">LOOP＆LOOP</a>・直営店）</div></td>
             </tr>
             <tr>
               <td class="col-time">15:00</td>
@@ -531,8 +533,10 @@
       </section>
     </div>
   </div>
+
+  <div class="toolbar">
+    <span style="font-size: 12px;">※各マスの文字はクリックして直接編集できます。そのままA4横・1枚に印刷してください。</span>
+    <button onclick="window.print()">印刷する（A4横）</button>
+  </div>
 </body>
 </html>
-<!-- <a href="suika.html" class="btn btn-outline-secondary">🍉すいかっぽいゲーム</a>
-
-<a href="othello.html" class="btn btn-outline-secondary">　〇リバーシ</a> -->
