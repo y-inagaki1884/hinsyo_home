@@ -1,5 +1,538 @@
-hello world
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12/29(火) 3パターン予定表（A4横・左右3列）</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 7mm;
+    }
 
- <a href="suika.html" class="btn btn-outline-secondary">すいかっぽいゲーム</a>
+    * {
+      box-sizing: border-box;
+    }
 
-<a href="othello.html" class="btn btn-outline-secondary">リバーシ</a>
+    body {
+      margin: 0;
+      padding: 12px;
+      font-family: "Meiryo", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      color: #1f2937;
+      background: #f3f4f6;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+    }
+
+    .toolbar button {
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #ffffff;
+      background: #2563eb;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover {
+      background: #1d4ed8;
+    }
+
+    .sheet {
+      width: 283mm;
+      min-height: 196mm;
+      margin: 0 auto;
+      padding: 3.5mm;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #1f2937;
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+    }
+
+    .page-header h1 {
+      margin: 0;
+      font-size: 14.5px;
+    }
+
+    .page-header .meta {
+      font-size: 9.5px;
+      color: #4b5563;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .card {
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+    }
+
+    .card-header {
+      padding: 5px 7px;
+      color: #ffffff;
+    }
+
+    .card-a .card-header { background: #1d4ed8; }
+    .card-b .card-header { background: #0f766e; }
+    .card-c .card-header { background: #b45309; }
+
+    .card-header h2 {
+      margin: 0 0 2px;
+      font-size: 12px;
+    }
+
+    .route-info {
+      font-size: 8.5px;
+      line-height: 1.32;
+      opacity: 0.95;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 3.5px 4px;
+      font-size: 8.5px;
+      vertical-align: top;
+      line-height: 1.28;
+    }
+
+    th {
+      background: #f9fafb;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .col-time {
+      width: 38px;
+      text-align: center;
+      font-weight: bold;
+      background: #f9fafb;
+      white-space: nowrap;
+    }
+
+    .sub-head-a {
+      background: #eff6ff;
+      color: #1e40af;
+      font-size: 8.2px;
+      padding: 3px 2px;
+    }
+
+    .sub-head-b {
+      background: #f0fdfa;
+      color: #115e59;
+      font-size: 8.2px;
+      padding: 3px 2px;
+    }
+
+    .sub-head-c {
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 8.2px;
+      padding: 3px 2px;
+    }
+
+    .slot-move  { background: #eff6ff; }
+    .slot-stay  { background: #ecfdf5; }
+    .slot-wait  { background: #fffbeb; }
+    .slot-ramen { background: #fef2f2; }
+    .slot-pm    { background: #f5f3ff; }
+
+    .editable {
+      min-height: 36px;
+      outline: none;
+    }
+
+    .note-box {
+      border-top: 1px solid #9ca3af;
+      padding: 5px 6px;
+      background: #fafafa;
+      font-size: 8.3px;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .note-box strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 8.8px;
+      color: #374151;
+    }
+
+    /* 画面表示用（印刷には適用しない） */
+    /* A4横の固定幅が入りきらない画面：幅を画面に合わせる */
+    @media screen and (max-width: 1099px) {
+      .sheet {
+        width: auto;
+        min-height: 0;
+      }
+    }
+
+    /* スマホ・タブレット縦向き：1列に並べて文字を大きくする */
+    @media screen and (max-width: 899px) {
+      body {
+        padding: 8px;
+        padding-left: max(8px, env(safe-area-inset-left));
+        padding-right: max(8px, env(safe-area-inset-right));
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .toolbar button {
+        min-height: 44px;
+        font-size: 15px;
+      }
+      .sheet {
+        padding: 0;
+        background: transparent;
+        border: none;
+      }
+      .page-header {
+        display: block;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .page-header h1 { font-size: 18px; }
+      .page-header .meta {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+      .card-header { padding: 8px 10px; }
+      .card-header h2 { font-size: 16px; }
+      .route-info {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      th, td {
+        padding: 6px 5px;
+        font-size: 13px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+      .col-time { width: 48px; }
+      .sub-head-a, .sub-head-b, .sub-head-c {
+        font-size: 12px;
+        padding: 6px 3px;
+      }
+      .note-box {
+        padding: 8px 10px;
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .note-box strong { font-size: 13.5px; }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #ffffff;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        border: none;
+      }
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span style="font-size: 12px;">※各マスの文字はクリックして直接編集できます。そのままA4横・1枚に印刷してください。</span>
+    <button onclick="window.print()">印刷する（A4横）</button>
+  </div>
+
+  <div class="sheet">
+    <div class="page-header">
+      <h1 contenteditable="true">12/29(火) お出かけ予定表（3パターン比較）</h1>
+      <div class="meta">発着共通：スーパーセンタームサシ 新潟店（〒950-0923 新潟市中央区姥ケ山45-1）｜時間：8:00〜17:00</div>
+    </div>
+
+    <div class="grid">
+      <!-- パターンA：月岡方面（内部で2列に分割・12:00から合流） -->
+      <section class="card card-a">
+        <div class="card-header">
+          <h2 contenteditable="true">A：月岡方面（のろし／満月 分岐）</h2>
+          <div class="route-info">
+            目的地：あしゆ湯足美(ゆたび)<br>
+            片道：28.1km / 約32分（＋余裕10分＝42分）<br>
+            経路：日本海東北自動車道（有料¥570目安）
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th class="col-time">時間</th>
+              <th class="sub-head-a">のろし 新発田店</th>
+              <th class="sub-head-a">中華そば満月 月岡店</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-time">8:00</td>
+              <td colspan="2" class="slot-move"><div class="editable" contenteditable="true">08:00 ムサシ出発 → 移動（42分）<br>08:42 あしゆ湯足美 着・足湯開始</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">9:00</td>
+              <td class="slot-stay"><div class="editable" contenteditable="true">〜09:12 足湯（30分）<br>09:12〜 のろし方面へ</div></td>
+              <td class="slot-stay"><div class="editable" contenteditable="true">〜09:12 足湯（30分）<br>09:12〜 温泉街散策</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">10:00</td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true">のろし 新発田店<br>（10:00開店・通し）</div></td>
+              <td class="slot-wait"><div class="editable" contenteditable="true">待機（11:00開店まで）<br>周辺散策・買い物など</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">11:00</td>
+              <td><div class="editable" contenteditable="true">（食後の移動・休憩など）</div></td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true">中華そば満月 月岡店<br>（11:00〜15:00）</div></td>
+            </tr>
+            <tr>
+              <th class="col-time">午後</th>
+              <th class="sub-head-a">記入欄</th>
+              <th class="sub-head-a">候補</th>
+            </tr>
+            <tr>
+              <td class="col-time">12:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">（12:00 合流・新発田方面へ移動）<br>【候補】おたちゅう 新発田店</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">13:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】MEGAドン・キホーテ 新発田店</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">14:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】新発田駅周辺の個人雑貨店・カフェ巡り</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">15:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td><div class="editable" contenteditable="true">予備・道の駅 豊栄など立ち寄り</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">16:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td><div class="editable" contenteditable="true">16:00〜 ムサシへ帰路移動（目安42分）<br>〜17:00 帰着</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" contenteditable="true">
+          <strong>備考</strong>
+          ・あしゆ湯足美：8:00〜21:00（朝一から利用OK）<br>
+          ・のろし 新発田店：10時開店（水曜定休）<br>
+          ・中華そば満月 月岡店：11:00〜15:00<br>
+          ※午後は新発田エリア（おたちゅう・ドンキ・雑貨店）
+        </div>
+      </section>
+
+      <!-- パターンB：岩室方面（内部で2列に分割・12:00から合流） -->
+      <section class="card card-b">
+        <div class="card-header">
+          <h2 contenteditable="true">B：岩室方面（三宝亭／満月 分岐）</h2>
+          <div class="route-info">
+            目的地：酒呑童子の湯<br>
+            片道：43.0km / 約47分（＋余裕10分＝57分）<br>
+            経路：北陸自動車道経由
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th class="col-time">時間</th>
+              <th class="sub-head-b">さんぽう亭 燕店</th>
+              <th class="sub-head-b">中華そば満月 巻店</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-time">8:00</td>
+              <td colspan="2" class="slot-move"><div class="editable" contenteditable="true">08:00 ムサシ出発 → 移動（57分）<br>08:57 酒呑童子の湯 着</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">9:00</td>
+              <td colspan="2" class="slot-wait"><div class="editable" contenteditable="true">待機（10:00開始まで約1時間）<br>周辺・道の駅散策など</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">10:00</td>
+              <td class="slot-stay"><div class="editable" contenteditable="true">10:00〜10:30 足湯<br>10:30〜 燕店方面へ</div></td>
+              <td class="slot-stay"><div class="editable" contenteditable="true">10:00〜10:30 足湯<br>10:30〜 巻店方面へ</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">11:00</td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true">さんぽう亭 燕店<br>（11:00〜15:00）</div></td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true">中華そば満月 巻店<br>（月・火 10:00〜20:30）</div></td>
+            </tr>
+            <tr>
+              <th class="col-time">午後</th>
+              <th class="sub-head-b">記入欄</th>
+              <th class="sub-head-b">候補</th>
+            </tr>
+            <tr>
+              <td class="col-time">12:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">（12:00 合流・燕三条方面へ）<br>【候補】道の駅 燕三条地場産センター／ストックバスターズ</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">13:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">【選択候補】見附のニット巡り（ネーブルみつけ・直営店）<br>or 【西区】おたちゅう 新潟黒埼店</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">14:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】道の駅 新潟ふるさと村（買い物・休憩）</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">15:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td><div class="editable" contenteditable="true">予備・買い物・休憩</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">16:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td><div class="editable" contenteditable="true">16:00〜 ムサシへ帰路移動（目安57分）<br>〜17:00 帰着</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" contenteditable="true">
+          <strong>備考</strong>
+          ・酒呑童子の湯：10:00〜18:00<br>
+          ・中華そば満月 巻店：月・火 10:00〜20:30<br>
+          ・見附のニット：燕三条から南へ車で約20〜30分<br>
+          ※12/29(火)は年末休業に注意（事前確認）
+        </div>
+      </section>
+
+      <!-- パターンC：村杉方面（内部で2列に分割・12:00から合流） -->
+      <section class="card card-c">
+        <div class="card-header">
+          <h2 contenteditable="true">C：村杉方面（満月／三宝亭 分岐）</h2>
+          <div class="route-info">
+            目的地：村杉ラジウム温泉 薬師の足湯<br>
+            片道：34.8km / 約33分（＋余裕10分＝43分）<br>
+            経路：磐越自動車道（有料¥870目安）
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th class="col-time">時間</th>
+              <th class="sub-head-c">中華そば満月 安田店</th>
+              <th class="sub-head-c">三宝亭 水原店</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-time">8:00</td>
+              <td colspan="2" class="slot-move"><div class="editable" contenteditable="true">08:00 ムサシ出発 → 移動（43分）<br>08:43 薬師の足湯 着</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">9:00</td>
+              <td colspan="2" class="slot-wait"><div class="editable" contenteditable="true">待機（10:00開始まで約1時間17分）<br>周辺散策など</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">10:00</td>
+              <td class="slot-stay"><div class="editable" contenteditable="true">10:00〜10:30 足湯<br>10:30〜 安田店方面へ</div></td>
+              <td class="slot-stay"><div class="editable" contenteditable="true">10:00〜10:30 足湯<br>10:30〜 水原店方面へ</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">11:00</td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true">中華そば満月 安田店<br>（11:00〜21:00）</div></td>
+              <td class="slot-ramen"><div class="editable" contenteditable="true">三宝亭 水原店<br>（11:00〜15:00）</div></td>
+            </tr>
+            <tr>
+              <th class="col-time">午後</th>
+              <th class="sub-head-c">記入欄</th>
+              <th class="sub-head-c">候補</th>
+            </tr>
+            <tr>
+              <td class="col-time">12:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td><div class="editable" contenteditable="true">（12:00 合流・安田エリアへ移動）</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">13:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">ヤスダヨーグルト Y&Y GARDEN（1時間）<br>スイーツ・お買い物</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">14:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td class="slot-pm"><div class="editable" contenteditable="true">【候補】五泉のニット巡り（LOOP＆LOOP・直営店）</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">15:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td><div class="editable" contenteditable="true">予備・五泉エリア散策・移動</div></td>
+            </tr>
+            <tr>
+              <td class="col-time">16:00</td>
+              <td><div class="editable" contenteditable="true"></div></td>
+              <td><div class="editable" contenteditable="true">16:00〜 ムサシへ帰路移動（目安43分）<br>〜17:00 帰着</div></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="note-box" contenteditable="true">
+          <strong>備考</strong>
+          ・薬師の足湯：10:00〜18:00<br>
+          ・中華そば満月 安田店：11:00〜21:00<br>
+          ・三宝亭 水原店：11:00〜15:00（水曜定休）<br>
+          ・ヤスダヨーグルト：13:00〜14:00（1H）<br>
+          ・五泉のニット：LOOP＆LOOPなど（年末休業注意）
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
+<!-- <a href="suika.html" class="btn btn-outline-secondary">🍉すいかっぽいゲーム</a>
+
+<a href="othello.html" class="btn btn-outline-secondary">　〇リバーシ</a> -->
